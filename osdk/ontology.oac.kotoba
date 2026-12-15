@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-kawase-yui
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.kawaseyuiremittance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-kawase-yui")
+  (:iri-base "https://itonami.cloud/ns/kawase-yui-remittance#")
+
+  (class :kawase-yui-remittance/AdherentMember
+    (:extends [:kotoba/Resource])
+    (:implements [:kawase-yui-remittance/DomainGovernedArtifact])
+    (:primary-key :kawase-yui-remittance/entityId)
+    (:required [:kawase-yui-remittance/entityId :kawase-yui-remittance/adherentId :kawase-yui-remittance/jurisdictionCode :kawase-yui-remittance/membershipTier :kawase-yui-remittance/registrationTimestamp :kawase-yui-remittance/activeStatus])
+    (:invariant "All remittance operations must satisfy Charter §1.5 (anti-commercialization) and §2(b) (no speculative finance) constraints before execution")
+    (:meaning "governance"))
+
+  (class :kawase-yui-remittance/PoolStateReport
+    (:extends [:kotoba/Resource])
+    (:implements [:kawase-yui-remittance/DomainGovernedArtifact])
+    (:primary-key :kawase-yui-remittance/entityId)
+    (:required [:kawase-yui-remittance/entityId :kawase-yui-remittance/poolId :kawase-yui-remittance/stablecoinPair :kawase-yui-remittance/reserveBalance :kawase-yui-remittance/availableLiquidity :kawase-yui-remittance/reportTimestamp :kawase-yui-remittance/settlementEnabled])
+    (:invariant "Pool liquidity must be pre-funded and maintained within constitutional bounds; R3 stablecoin pairs require Council Lv7+ unanimity per pair.")
+    (:meaning "settlement"))
+
+  (class :kawase-yui-remittance/RemittanceIntent
+    (:extends [:kotoba/Resource])
+    (:implements [:kawase-yui-remittance/DomainGovernedArtifact])
+    (:primary-key :kawase-yui-remittance/entityId)
+    (:required [:kawase-yui-remittance/entityId :kawase-yui-remittance/intentId :kawase-yui-remittance/senderAdherentId :kawase-yui-remittance/recipientAdherentId :kawase-yui-remittance/amount :kawase-yui-remittance/intentTimestamp :kawase-yui-remittance/constitutionalCompliant])
+    (:invariant "mKOTO tokens are non-transferable per ADR-2605282100 N2; no custom token may be created per ADR-2605172100 Alt C.")
+    (:meaning "economy"))
+
+  (class :kawase-yui-remittance/AttestationRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:kawase-yui-remittance/DomainGovernedArtifact])
+    (:primary-key :kawase-yui-remittance/entityId)
+    (:required [:kawase-yui-remittance/entityId :kawase-yui-remittance/attestationId :kawase-yui-remittance/attestationType :kawase-yui-remittance/subjectEntityId :kawase-yui-remittance/attestationTimestamp :kawase-yui-remittance/verifiedStatus])
+    (:invariant "Every jurisdiction participating in multi-jurisdiction settlement must hold a valid jurisdiction attestation with appropriate council approv")
+    (:meaning "compliance"))
+
+  (class :kawase-yui-remittance/MatchExecution
+    (:extends [:kotoba/Resource])
+    (:implements [:kawase-yui-remittance/DomainGovernedArtifact])
+    (:primary-key :kawase-yui-remittance/entityId)
+    (:required [:kawase-yui-remittance/entityId :kawase-yui-remittance/executionId :kawase-yui-remittance/matchedIntentId :kawase-yui-remittance/poolId :kawase-yui-remittance/executedAmount :kawase-yui-remittance/executionTimestamp :kawase-yui-remittance/settlementFinalized])
+    (:invariant "Silen (silent) review attestations must be issued before any settlement exceeding constitutional thresholds is finalized.")
+    (:meaning "review"))
+
+  (class :kawase-yui-remittance/JurisdictionAttestation
+    (:extends [:kotoba/Resource])
+    (:implements [:kawase-yui-remittance/DomainGovernedArtifact])
+    (:primary-key :kawase-yui-remittance/entityId)
+    (:required [:kawase-yui-remittance/entityId :kawase-yui-remittance/jurisdictionCode :kawase-yui-remittance/complianceStatus :kawase-yui-remittance/councilApprovalLevel :kawase-yui-remittance/attestationTimestamp :kawase-yui-remittance/multiJurisdictionEnabled])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An attestation confirming a jurisdiction's compliance with constitutional constraints for remittance participation."))
+
+  (relation :kawase-yui-remittance/adherentRemittanceIntents
+    (:from :kawase-yui-remittance/AdherentMember)
+    (:to :kawase-yui-remittance/RemittanceIntent)
+    (:foreign-key :kawase-yui-remittance/entityId))
+
+  (relation :kawase-yui-remittance/remittanceIntentMatchExecutions
+    (:from :kawase-yui-remittance/RemittanceIntent)
+    (:to :kawase-yui-remittance/MatchExecution)
+    (:foreign-key :kawase-yui-remittance/entityId))
+
+  (relation :kawase-yui-remittance/matchExecutionPoolStates
+    (:from :kawase-yui-remittance/MatchExecution)
+    (:to :kawase-yui-remittance/PoolStateReport)
+    (:foreign-key :kawase-yui-remittance/entityId))
+
+  (relation :kawase-yui-remittance/attestationRecordsSubjectEntities
+    (:from :kawase-yui-remittance/AttestationRecord)
+    (:to :kawase-yui-remittance/AdherentMember)
+    (:foreign-key :kawase-yui-remittance/entityId))
+
+  (relation :kawase-yui-remittance/jurisdictionAttestationsAdherents
+    (:from :kawase-yui-remittance/JurisdictionAttestation)
+    (:to :kawase-yui-remittance/AdherentMember)
+    (:foreign-key :kawase-yui-remittance/entityId))
+
+  (action :kawase-yui-remittance/register-adherent-member
+    (:target :kawase-yui-remittance/AdherentMember)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new adherent into the mutual-aid remittance network under constitutional constraints."))
+
+  (action :kawase-yui-remittance/declare-remittance-intent
+    (:target :kawase-yui-remittance/RemittanceIntent)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Declares a remittance intent by an adherent, validating against Charter §1.5 and §2(b) constraints."))
+
+  (action :kawase-yui-remittance/execute-pool-match
+    (:target :kawase-yui-remittance/MatchExecution)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Executes a pool-matching settlement between adherents using canonical Base L2 stablecoins."))
+
+  (action :kawase-yui-remittance/issue-attestation-record
+    (:target :kawase-yui-remittance/AttestationRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Issues a new attestation record (deposit, FX rate, jurisdiction, rebalance, or silen review)."))
+
+  (action :kawase-yui-remittance/approve-jurisdiction-attestation
+    (:target :kawase-yui-remittance/JurisdictionAttestation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Approves a jurisdiction attestation at the required Council approval level."))
+
+)

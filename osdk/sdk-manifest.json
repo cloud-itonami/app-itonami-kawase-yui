@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-kawase-yui-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiKawaseYui",
+  "ontologySha256": "570da16161da0625c447e2a0ae3f77bc224bddbe775abdde835d9d5e372f2e76",
+  "ontologyMetadataSha256": "2c73800605ad57e8cd06979eeb9ba0a7902026b83016a026a113a58c6f61ee75",
+  "sdkTreeSha256": "4f3eac8243cf65350ca8b1242bceaaf882f4b66298bf7f55c8ac9dfe8af414cc",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "6aafab565b79dc628d98abf074e944d12ac75e263af9c779cb65f6d9cc924f0f"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "7c8eefd85c29f423a9f26463656851bd0b6bb46a4604f125cc4ab47876d2ef12"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "e95f56ce73f0052d59bc7e1dd43c1082552a56d28cff35aefeb2f7d37b4494b5"
+    },
+    {
+      "path": "sdk/ontology/actions/approveJurisdictionAttestation.ts",
+      "sha256": "20f7c37767e20088f01b1b29031756e2cbc8ffdb4e0a31e38402082788c3f647"
+    },
+    {
+      "path": "sdk/ontology/actions/declareRemittanceIntent.ts",
+      "sha256": "a2ad496af6af89a99e23dcac9855701c6d5e6a1bf3b624f94ff1cee54beaf681"
+    },
+    {
+      "path": "sdk/ontology/actions/executePoolMatch.ts",
+      "sha256": "019d1e422acce31fa667f28c9fd08e91dbcfb9bf1e44ff2ee2cbba5099b2072b"
+    },
+    {
+      "path": "sdk/ontology/actions/issueAttestationRecord.ts",
+      "sha256": "a02cc99109f39d940a478072f6d3a766fb9d0d9fe7c162934a9bb80c0aa80eff"
+    },
+    {
+      "path": "sdk/ontology/actions/registerAdherentMember.ts",
+      "sha256": "a41652c52b3a2b6d09fc88da397fdc0cb268fd9754f8da5953c3638ce397905f"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "812bde49561e25f31ab490e24bbd5c6cf324f57d4ac1f84f6ea01a6366bad49a"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "efa5c2e7498d228a53d540c77d901e262a514e1e503d45e219e940d7f63a361d"
+    },
+    {
+      "path": "sdk/ontology/objects/AdherentMember.ts",
+      "sha256": "f3f91bdf735656f9a63127bc33ea33c437c7e1a81f5c2d3d16ef69a897fe6bd5"
+    },
+    {
+      "path": "sdk/ontology/objects/AttestationRecord.ts",
+      "sha256": "eeb8b135b4d3c6e7539042d28418d70b0bee52a81d9cb36c543d480b89aaed1d"
+    },
+    {
+      "path": "sdk/ontology/objects/JurisdictionAttestation.ts",
+      "sha256": "46b85c98e5425e7a7534a4cb5c310c08bce3899a00743959842dd84f0f7d1262"
+    },
+    {
+      "path": "sdk/ontology/objects/MatchExecution.ts",
+      "sha256": "d51b30e7078253247c948df000c246f6b654e0c7ccde66fe5fd71271432fe965"
+    },
+    {
+      "path": "sdk/ontology/objects/PoolStateReport.ts",
+      "sha256": "366fdb92e766875ffa3116c2565abe936c7dafca1e1ee61da3329eb1bbfc67e9"
+    },
+    {
+      "path": "sdk/ontology/objects/RemittanceIntent.ts",
+      "sha256": "ffde7e1359dba0030a7920df7f4a3cf4b9f1d389254b649bc823cec746fa2ef7"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
