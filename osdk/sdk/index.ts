@@ -2,6 +2,7 @@ export {
   approveJurisdictionAttestation,
   declareRemittanceIntent,
   executePoolMatch,
+  generatePoolStateReport,
   issueAttestationRecord,
   registerAdherentMember,
 } from './ontology/actions.js';
@@ -13,8 +14,10 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   AdherentMember,
   AttestationRecord,
+  RepositoryAnchor,
   JurisdictionAttestation,
   MatchExecution,
+  SekaiShushuDomain,
   PoolStateReport,
   RemittanceIntent,
 } from './ontology/objects.js';

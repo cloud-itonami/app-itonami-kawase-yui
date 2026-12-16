@@ -11,23 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace approveJurisdictionAttestation {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    attestationTimestamp: {
-      displayName: 'AttestationTimestamp';
+    attestedTimestamp: {
+      displayName: 'AttestedTimestamp';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    complianceStatus: {
-      displayName: 'ComplianceStatus';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    complianceCleared: {
+      displayName: 'ComplianceCleared';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    councilApprovalLevel: {
-      displayName: 'CouncilApprovalLevel';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -59,17 +59,29 @@ export namespace approveJurisdictionAttestation {
       nullable: false;
       type: 'string';
     };
-    jurisdictionCode: {
-      displayName: 'JurisdictionCode';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sourceJurisdiction: {
+      displayName: 'SourceJurisdiction';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    multiJurisdictionEnabled: {
-      displayName: 'MultiJurisdictionEnabled';
+    targetJurisdiction: {
+      displayName: 'TargetJurisdiction';
       multiplicity: false;
-      nullable: true;
-      type: 'boolean';
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,14 +98,14 @@ export namespace approveJurisdictionAttestation {
   };
 
   /**
-   * Approves a jurisdiction attestation at the required Council approval level.
+   * Approves a jurisdiction attestation confirming multi-jurisdictional compliance.
    */
   export interface Params {
-    readonly attestationTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly attestedTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly complianceStatus: ActionParam.PrimitiveType<'boolean'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly councilApprovalLevel: ActionParam.PrimitiveType<'integer'>;
+    readonly complianceCleared: ActionParam.PrimitiveType<'boolean'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -105,9 +117,13 @@ export namespace approveJurisdictionAttestation {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly jurisdictionCode: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly multiJurisdictionEnabled?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sourceJurisdiction: ActionParam.PrimitiveType<'string'>;
+
+    readonly targetJurisdiction: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace approveJurisdictionAttestation {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Approves a jurisdiction attestation at the required Council approval level.
+     * Approves a jurisdiction attestation confirming multi-jurisdictional compliance.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: approveJurisdictionAttestation.Params,
@@ -132,29 +148,31 @@ export namespace approveJurisdictionAttestation {
 }
 
 /**
- * Approves a jurisdiction attestation at the required Council approval level.
+ * Approves a jurisdiction attestation confirming multi-jurisdictional compliance.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [attestationTimestamp]
- * @param {ActionParam.PrimitiveType<"boolean">} complianceStatus
- * @param {ActionParam.PrimitiveType<"integer">} councilApprovalLevel
+ * @param {ActionParam.PrimitiveType<"timestamp">} [attestedTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"boolean">} complianceCleared
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} jurisdictionCode
- * @param {ActionParam.PrimitiveType<"boolean">} [multiJurisdictionEnabled]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} sourceJurisdiction
+ * @param {ActionParam.PrimitiveType<"string">} targetJurisdiction
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface approveJurisdictionAttestation extends ActionDefinition<approveJurisdictionAttestation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'approveJurisdictionAttestation';
-    description: 'Approves a jurisdiction attestation at the required Council approval level.';
+    description: 'Approves a jurisdiction attestation confirming multi-jurisdictional compliance.';
     displayName: 'Approve Jurisdiction Attestation';
     modifiedEntities: {
       JurisdictionAttestation: {

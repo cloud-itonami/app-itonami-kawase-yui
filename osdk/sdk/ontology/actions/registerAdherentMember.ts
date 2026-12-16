@@ -11,16 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerAdherentMember {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    activeStatus: {
-      displayName: 'ActiveStatus';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
-    };
-    adherentId: {
-      displayName: 'AdherentId';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
     createdAt: {
@@ -59,17 +53,35 @@ export namespace registerAdherentMember {
       nullable: false;
       type: 'string';
     };
-    membershipTier: {
-      displayName: 'MembershipTier';
+    memberAlias: {
+      displayName: 'MemberAlias';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'string';
+    };
+    membershipActive: {
+      displayName: 'MembershipActive';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     registrationTimestamp: {
       displayName: 'RegistrationTimestamp';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,12 +98,10 @@ export namespace registerAdherentMember {
   };
 
   /**
-   * Registers a new adherent into the mutual-aid remittance network under constitutional constraints.
+   * Registers a new adherent member into the remittance substrate with jurisdiction binding.
    */
   export interface Params {
-    readonly activeStatus?: ActionParam.PrimitiveType<'boolean'> | null;
-
-    readonly adherentId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -105,9 +115,15 @@ export namespace registerAdherentMember {
 
     readonly jurisdictionCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly membershipTier: ActionParam.PrimitiveType<'integer'>;
+    readonly memberAlias: ActionParam.PrimitiveType<'string'>;
 
-    readonly registrationTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly membershipActive?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly registrationTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace registerAdherentMember {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new adherent into the mutual-aid remittance network under constitutional constraints.
+     * Registers a new adherent member into the remittance substrate with jurisdiction binding.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerAdherentMember.Params,
@@ -132,29 +148,31 @@ export namespace registerAdherentMember {
 }
 
 /**
- * Registers a new adherent into the mutual-aid remittance network under constitutional constraints.
+ * Registers a new adherent member into the remittance substrate with jurisdiction binding.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"boolean">} [activeStatus]
- * @param {ActionParam.PrimitiveType<"string">} adherentId
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"string">} jurisdictionCode
- * @param {ActionParam.PrimitiveType<"integer">} membershipTier
- * @param {ActionParam.PrimitiveType<"timestamp">} [registrationTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} memberAlias
+ * @param {ActionParam.PrimitiveType<"boolean">} [membershipActive]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} registrationTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerAdherentMember extends ActionDefinition<registerAdherentMember.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerAdherentMember';
-    description: 'Registers a new adherent into the mutual-aid remittance network under constitutional constraints.';
+    description: 'Registers a new adherent member into the remittance substrate with jurisdiction binding.';
     displayName: 'Register Adherent Member';
     modifiedEntities: {
       AdherentMember: {

@@ -18,21 +18,22 @@ import type {
 export namespace PoolStateReport {
   export type PropertyKeys =
     | 'availableLiquidity'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'poolId'
+    | 'ontologyVerificationState'
+    | 'poolCurrency'
+    | 'rebalanceRequired'
     | 'reportTimestamp'
-    | 'reserveBalance'
-    | 'settlementEnabled'
-    | 'stablecoinPair'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly matchExecution: $SingleLinkAccessor<MatchExecution>;
+    readonly informedExecutions: MatchExecution.ObjectSet;
   }
 
   export interface Props {
@@ -42,6 +43,12 @@ export namespace PoolStateReport {
      *   display name: 'AvailableLiquidity'
      */
     readonly availableLiquidity: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,9 +82,21 @@ export namespace PoolStateReport {
     /**
      *   property status: active
      *
-     *   display name: 'PoolId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly poolId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PoolCurrency'
+     */
+    readonly poolCurrency: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RebalanceRequired'
+     */
+    readonly rebalanceRequired: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -87,21 +106,9 @@ export namespace PoolStateReport {
     /**
      *   property status: active
      *
-     *   display name: 'ReserveBalance'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly reserveBalance: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SettlementEnabled'
-     */
-    readonly settlementEnabled: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'StablecoinPair'
-     */
-    readonly stablecoinPair: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +151,7 @@ export interface PoolStateReport extends $ObjectTypeDefinition {
     strictProps: PoolStateReport.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PoolStateReport';
-    description: "Snapshot of a pre-funded local-currency pool's liquidity state, including balances, reserves, and settlement capacity.";
+    description: 'A snapshot of the pre-funded local-currency pool state including balances and liquidity metrics.';
     displayName: 'Pool State Report';
     icon: {
       type: 'blueprint';
@@ -153,13 +160,13 @@ export interface PoolStateReport extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      matchExecution: $ObjectMetadata.Link<MatchExecution, false>;
+      informedExecutions: $ObjectMetadata.Link<MatchExecution, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -171,6 +178,12 @@ export interface PoolStateReport extends $ObjectTypeDefinition {
        *   display name: 'AvailableLiquidity'
        */
       availableLiquidity: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,9 +217,21 @@ export interface PoolStateReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PoolId'
+       *   display name: 'OntologyVerificationState'
        */
-      poolId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PoolCurrency'
+       */
+      poolCurrency: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RebalanceRequired'
+       */
+      rebalanceRequired: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,21 +241,9 @@ export interface PoolStateReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ReserveBalance'
+       *   display name: 'RepositoryAnchorId'
        */
-      reserveBalance: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SettlementEnabled'
-       */
-      settlementEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'StablecoinPair'
-       */
-      stablecoinPair: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
