@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AdherentMember } from './AdherentMember.js';
+import type { MatchExecution } from './MatchExecution.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,42 +17,44 @@ import type {
 
 export namespace JurisdictionAttestation {
   export type PropertyKeys =
-    | 'attestationTimestamp'
-    | 'complianceStatus'
-    | 'councilApprovalLevel'
+    | 'attestedTimestamp'
+    | 'canonicalTargetId'
+    | 'complianceCleared'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'jurisdictionCode'
-    | 'multiJurisdictionEnabled'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sourceJurisdiction'
+    | 'targetJurisdiction'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly coveredAdherents: AdherentMember.ObjectSet;
+    readonly governedExecutions: MatchExecution.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AttestationTimestamp'
+     *   display name: 'AttestedTimestamp'
      */
-    readonly attestationTimestamp: $PropType['timestamp'] | undefined;
+    readonly attestedTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ComplianceStatus'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly complianceStatus: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CouncilApprovalLevel'
+     *   display name: 'ComplianceCleared'
      */
-    readonly councilApprovalLevel: $PropType['integer'] | undefined;
+    readonly complianceCleared: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +88,27 @@ export namespace JurisdictionAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'JurisdictionCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly jurisdictionCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MultiJurisdictionEnabled'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly multiJurisdictionEnabled: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceJurisdiction'
+     */
+    readonly sourceJurisdiction: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetJurisdiction'
+     */
+    readonly targetJurisdiction: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface JurisdictionAttestation extends $ObjectTypeDefinition {
     strictProps: JurisdictionAttestation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'JurisdictionAttestation';
-    description: "An attestation confirming a jurisdiction's compliance with constitutional constraints for remittance participation.";
+    description: 'A compliance attestation verifying that a remittance path satisfies multi-jurisdictional requirements.';
     displayName: 'Jurisdiction Attestation';
     icon: {
       type: 'blueprint';
@@ -146,13 +160,13 @@ export interface JurisdictionAttestation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coveredAdherents: $ObjectMetadata.Link<AdherentMember, true>;
+      governedExecutions: $ObjectMetadata.Link<MatchExecution, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,21 +175,21 @@ export interface JurisdictionAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AttestationTimestamp'
+       *   display name: 'AttestedTimestamp'
        */
-      attestationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      attestedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ComplianceStatus'
+       *   display name: 'CanonicalTargetId'
        */
-      complianceStatus: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CouncilApprovalLevel'
+       *   display name: 'ComplianceCleared'
        */
-      councilApprovalLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      complianceCleared: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +223,27 @@ export interface JurisdictionAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'JurisdictionCode'
+       *   display name: 'OntologyVerificationState'
        */
-      jurisdictionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MultiJurisdictionEnabled'
+       *   display name: 'RepositoryAnchorId'
        */
-      multiJurisdictionEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceJurisdiction'
+       */
+      sourceJurisdiction: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetJurisdiction'
+       */
+      targetJurisdiction: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

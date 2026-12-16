@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-kawase-yui under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,71 +128,23 @@ export const objAdherentMember = defineObject({
   apiName: "AdherentMember",
   displayName: "Adherent Member",
   pluralDisplayName: "Adherent Members",
-  description: "A registered adherent of the religious-corp who participates in the mutual-aid remittance network under Charter §1.5 constraints.",
+  description: "A registered member of the religious-corp adherent network eligible for remittance participation.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    adherentId: str(),
+    memberAlias: str(),
     jurisdictionCode: str(),
-    membershipTier: int(),
     registrationTimestamp: ts(),
-    activeStatus: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objPoolStateReport = defineObject({
-  apiName: "PoolStateReport",
-  displayName: "Pool State Report",
-  pluralDisplayName: "Pool State Reports",
-  description: "Snapshot of a pre-funded local-currency pool's liquidity state, including balances, reserves, and settlement capacity.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    poolId: str(),
-    stablecoinPair: str(),
-    reserveBalance: dbl(),
-    availableLiquidity: dbl(),
-    reportTimestamp: ts(),
-    settlementEnabled: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objRemittanceIntent = defineObject({
-  apiName: "RemittanceIntent",
-  displayName: "Remittance Intent",
-  pluralDisplayName: "Remittance Intents",
-  description: "A declared intent by an adherent to send or receive funds through the mutual-aid remittance substrate.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    intentId: str(),
-    senderAdherentId: str(),
-    recipientAdherentId: str(),
-    amount: dbl(),
-    intentTimestamp: ts(),
-    constitutionalCompliant: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    membershipActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -158,21 +154,74 @@ export const objAttestationRecord = defineObject({
   apiName: "AttestationRecord",
   displayName: "Attestation Record",
   pluralDisplayName: "Attestation Records",
-  description: "A cryptographically attested record (deposit, FX rate, jurisdiction, rebalance, or silen review) within the lexicon system.",
+  description: "A cryptographically bound attestation artifact governing a specific remittance or compliance event.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    attestationId: str(),
     attestationType: str(),
-    subjectEntityId: str(),
-    attestationTimestamp: ts(),
-    verifiedStatus: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    issuedTimestamp: ts(),
+    statusLabel: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objRemittanceIntent = defineObject({
+  apiName: "RemittanceIntent",
+  displayName: "Remittance Intent",
+  pluralDisplayName: "Remittance Intents",
+  description: "A declared intent by an adherent member to initiate a multi-stable remittance within the pool.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    senderMemberId: str(),
+    targetCurrency: str(),
+    declaredAmount: dbl(),
+    intentTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objPoolStateReport = defineObject({
+  apiName: "PoolStateReport",
+  displayName: "Pool State Report",
+  pluralDisplayName: "Pool State Reports",
+  description: "A snapshot of the pre-funded local-currency pool state including balances and liquidity metrics.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    poolCurrency: str(),
+    availableLiquidity: dbl(),
+    reportTimestamp: ts(),
+    rebalanceRequired: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -182,22 +231,22 @@ export const objMatchExecution = defineObject({
   apiName: "MatchExecution",
   displayName: "Match Execution",
   pluralDisplayName: "Match Executions",
-  description: "A recorded execution of a pool-matching settlement between adherents using canonical Base L2 stablecoins.",
+  description: "The execution record of a pool match between remittance intents under constitutional constraints.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    executionId: str(),
-    matchedIntentId: str(),
-    poolId: str(),
-    executedAmount: dbl(),
-    executionTimestamp: ts(),
-    settlementFinalized: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    matchedAmount: dbl(),
+    fxRateApplied: dbl(),
+    executedTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -207,51 +256,53 @@ export const objJurisdictionAttestation = defineObject({
   apiName: "JurisdictionAttestation",
   displayName: "Jurisdiction Attestation",
   pluralDisplayName: "Jurisdiction Attestations",
-  description: "An attestation confirming a jurisdiction's compliance with constitutional constraints for remittance participation.",
+  description: "A compliance attestation verifying that a remittance path satisfies multi-jurisdictional requirements.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    jurisdictionCode: str(),
-    complianceStatus: bool(),
-    councilApprovalLevel: int(),
-    attestationTimestamp: ts(),
-    multiJurisdictionEnabled: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    sourceJurisdiction: str(),
+    targetJurisdiction: str(),
+    complianceCleared: bool(),
+    attestedTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkAdherentRemittanceIntents = defineLink({
-  apiName: "adherentRemittanceIntents",
+export const linkMemberDeclaredIntent = defineLink({
+  apiName: "memberDeclaredIntent",
   one: {
     object: objAdherentMember,
     metadata: {
-      apiName: "remittanceIntents",
-      displayName: "remittanceIntents",
-      pluralDisplayName: "remittanceIntents",
+      apiName: "declaredIntents",
+      displayName: "declaredIntents",
+      pluralDisplayName: "declaredIntents",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objRemittanceIntent,
     metadata: {
-      apiName: "adherentMember",
-      displayName: "adherentMember",
-      pluralDisplayName: "adherentMember",
+      apiName: "declaringMember",
+      displayName: "declaringMember",
+      pluralDisplayName: "declaringMember",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkRemittanceIntentMatchExecutions = defineLink({
-  apiName: "remittanceIntentMatchExecutions",
+export const linkIntentMatchedExecution = defineLink({
+  apiName: "intentMatchedExecution",
   one: {
     object: objRemittanceIntent,
     metadata: {
@@ -264,95 +315,141 @@ export const linkRemittanceIntentMatchExecutions = defineLink({
   toMany: {
     object: objMatchExecution,
     metadata: {
-      apiName: "remittanceIntent",
-      displayName: "remittanceIntent",
-      pluralDisplayName: "remittanceIntent",
+      apiName: "matchedIntent",
+      displayName: "matchedIntent",
+      pluralDisplayName: "matchedIntent",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkMatchExecutionPoolStates = defineLink({
-  apiName: "matchExecutionPoolStates",
+export const linkExecutionAttestedBy = defineLink({
+  apiName: "executionAttestedBy",
   one: {
     object: objMatchExecution,
     metadata: {
-      apiName: "poolStates",
-      displayName: "poolStates",
-      pluralDisplayName: "poolStates",
+      apiName: "attestations",
+      displayName: "attestations",
+      pluralDisplayName: "attestations",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objPoolStateReport,
-    metadata: {
-      apiName: "matchExecution",
-      displayName: "matchExecution",
-      pluralDisplayName: "matchExecution",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkAttestationRecordsSubjectEntities = defineLink({
-  apiName: "attestationRecordsSubjectEntities",
-  one: {
     object: objAttestationRecord,
     metadata: {
-      apiName: "subjectAdherents",
-      displayName: "subjectAdherents",
-      pluralDisplayName: "subjectAdherents",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objAdherentMember,
-    metadata: {
-      apiName: "attestationRecords",
-      displayName: "attestationRecords",
-      pluralDisplayName: "attestationRecords",
+      apiName: "attestedExecution",
+      displayName: "attestedExecution",
+      pluralDisplayName: "attestedExecution",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkJurisdictionAttestationsAdherents = defineLink({
-  apiName: "jurisdictionAttestationsAdherents",
+export const linkJurisdictionGovernsExecution = defineLink({
+  apiName: "jurisdictionGovernsExecution",
   one: {
     object: objJurisdictionAttestation,
     metadata: {
-      apiName: "coveredAdherents",
-      displayName: "coveredAdherents",
-      pluralDisplayName: "coveredAdherents",
+      apiName: "governedExecutions",
+      displayName: "governedExecutions",
+      pluralDisplayName: "governedExecutions",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objMatchExecution,
+    metadata: {
+      apiName: "governingAttestation",
+      displayName: "governingAttestation",
+      pluralDisplayName: "governingAttestation",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkPoolStateInformsExecution = defineLink({
+  apiName: "poolStateInformsExecution",
+  one: {
+    object: objPoolStateReport,
+    metadata: {
+      apiName: "informedExecutions",
+      displayName: "informedExecutions",
+      pluralDisplayName: "informedExecutions",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objMatchExecution,
+    metadata: {
+      apiName: "informingReport",
+      displayName: "informingReport",
+      pluralDisplayName: "informingReport",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "kawaseYuiRemittanceToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "kawaseYuiRemittanceGovernedRecords",
+      displayName: "kawaseYuiRemittanceGovernedRecords",
+      pluralDisplayName: "kawaseYuiRemittanceGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objAdherentMember,
     metadata: {
-      apiName: "jurisdictionAttestations",
-      displayName: "jurisdictionAttestations",
-      pluralDisplayName: "jurisdictionAttestations",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "kawaseYuiRemittanceToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "kawaseYuiRemittanceDomainItems",
+      displayName: "kawaseYuiRemittanceDomainItems",
+      pluralDisplayName: "kawaseYuiRemittanceDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objAdherentMember,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionRegisterAdherentMember = defineCreateObjectAction({
   objectType: objAdherentMember,
   apiName: "register-adherent-member",
   displayName: "Register Adherent Member",
-  description: "Registers a new adherent into the mutual-aid remittance network under constitutional constraints.",
+  description: "Registers a new adherent member into the remittance substrate with jurisdiction binding.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    adherentId: reqStr(),
+    memberAlias: reqStr(),
     jurisdictionCode: reqStr(),
-    membershipTier: reqInt(),
+    registrationTimestamp: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -365,13 +462,13 @@ export const actionDeclareRemittanceIntent = defineCreateObjectAction({
   objectType: objRemittanceIntent,
   apiName: "declare-remittance-intent",
   displayName: "Declare Remittance Intent",
-  description: "Declares a remittance intent by an adherent, validating against Charter §1.5 and §2(b) constraints.",
+  description: "Allows an adherent member to declare a remittance intent for pool matching.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    intentId: reqStr(),
-    senderAdherentId: reqStr(),
-    recipientAdherentId: reqStr(),
+    senderMemberId: reqStr(),
+    targetCurrency: reqStr(),
+    declaredAmount: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -384,13 +481,13 @@ export const actionExecutePoolMatch = defineCreateObjectAction({
   objectType: objMatchExecution,
   apiName: "execute-pool-match",
   displayName: "Execute Pool Match",
-  description: "Executes a pool-matching settlement between adherents using canonical Base L2 stablecoins.",
+  description: "Executes a match between remittance intents against available pool liquidity.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    executionId: reqStr(),
-    matchedIntentId: reqStr(),
-    poolId: reqStr(),
+    matchedAmount: reqDbl(),
+    fxRateApplied: reqDbl(),
+    executedTimestamp: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -403,13 +500,13 @@ export const actionIssueAttestationRecord = defineCreateObjectAction({
   objectType: objAttestationRecord,
   apiName: "issue-attestation-record",
   displayName: "Issue Attestation Record",
-  description: "Issues a new attestation record (deposit, FX rate, jurisdiction, rebalance, or silen review).",
+  description: "Issues a cryptographically bound attestation for a remittance or compliance event.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    attestationId: reqStr(),
     attestationType: reqStr(),
-    subjectEntityId: reqStr(),
+    issuedTimestamp: reqTs(),
+    statusLabel: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -422,13 +519,32 @@ export const actionApproveJurisdictionAttestation = defineCreateObjectAction({
   objectType: objJurisdictionAttestation,
   apiName: "approve-jurisdiction-attestation",
   displayName: "Approve Jurisdiction Attestation",
-  description: "Approves a jurisdiction attestation at the required Council approval level.",
+  description: "Approves a jurisdiction attestation confirming multi-jurisdictional compliance.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    jurisdictionCode: reqStr(),
-    complianceStatus: reqBool(),
-    councilApprovalLevel: reqInt(),
+    sourceJurisdiction: reqStr(),
+    targetJurisdiction: reqStr(),
+    complianceCleared: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionGeneratePoolStateReport = defineCreateObjectAction({
+  objectType: objPoolStateReport,
+  apiName: "generate-pool-state-report",
+  displayName: "Generate Pool State Report",
+  description: "Generates a new pool state snapshot reflecting current liquidity and rebalance status.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    poolCurrency: reqStr(),
+    availableLiquidity: reqDbl(),
+    reportTimestamp: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

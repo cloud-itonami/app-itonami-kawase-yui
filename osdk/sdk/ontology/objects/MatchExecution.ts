@@ -2,6 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { RemittanceIntent } from './RemittanceIntent.js';
+import type { AttestationRecord } from './AttestationRecord.js';
+import type { JurisdictionAttestation } from './JurisdictionAttestation.js';
 import type { PoolStateReport } from './PoolStateReport.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -18,26 +20,34 @@ import type {
 
 export namespace MatchExecution {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
-    | 'executedAmount'
-    | 'executionId'
+    | 'executedTimestamp'
     | 'executionMode'
-    | 'executionTimestamp'
+    | 'fxRateApplied'
     | 'governanceStatus'
-    | 'matchedIntentId'
-    | 'poolId'
-    | 'settlementFinalized'
+    | 'matchedAmount'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly poolStates: PoolStateReport.ObjectSet;
-    readonly remittanceIntent: $SingleLinkAccessor<RemittanceIntent>;
+    readonly attestations: AttestationRecord.ObjectSet;
+    readonly governingAttestation: $SingleLinkAccessor<JurisdictionAttestation>;
+    readonly informingReport: $SingleLinkAccessor<PoolStateReport>;
+    readonly matchedIntent: $SingleLinkAccessor<RemittanceIntent>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,15 +69,9 @@ export namespace MatchExecution {
     /**
      *   property status: active
      *
-     *   display name: 'ExecutedAmount'
+     *   display name: 'ExecutedTimestamp'
      */
-    readonly executedAmount: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ExecutionId'
-     */
-    readonly executionId: $PropType['string'] | undefined;
+    readonly executedTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -77,9 +81,9 @@ export namespace MatchExecution {
     /**
      *   property status: active
      *
-     *   display name: 'ExecutionTimestamp'
+     *   display name: 'FxRateApplied'
      */
-    readonly executionTimestamp: $PropType['timestamp'] | undefined;
+    readonly fxRateApplied: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -89,21 +93,21 @@ export namespace MatchExecution {
     /**
      *   property status: active
      *
-     *   display name: 'MatchedIntentId'
+     *   display name: 'MatchedAmount'
      */
-    readonly matchedIntentId: $PropType['string'] | undefined;
+    readonly matchedAmount: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PoolId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly poolId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SettlementFinalized'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly settlementFinalized: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +150,7 @@ export interface MatchExecution extends $ObjectTypeDefinition {
     strictProps: MatchExecution.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MatchExecution';
-    description: 'A recorded execution of a pool-matching settlement between adherents using canonical Base L2 stablecoins.';
+    description: 'The execution record of a pool match between remittance intents under constitutional constraints.';
     displayName: 'Match Execution';
     icon: {
       type: 'blueprint';
@@ -155,19 +159,27 @@ export interface MatchExecution extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      poolStates: $ObjectMetadata.Link<PoolStateReport, true>;
-      remittanceIntent: $ObjectMetadata.Link<RemittanceIntent, false>;
+      attestations: $ObjectMetadata.Link<AttestationRecord, true>;
+      governingAttestation: $ObjectMetadata.Link<JurisdictionAttestation, false>;
+      informingReport: $ObjectMetadata.Link<PoolStateReport, false>;
+      matchedIntent: $ObjectMetadata.Link<RemittanceIntent, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,15 +201,9 @@ export interface MatchExecution extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExecutedAmount'
+       *   display name: 'ExecutedTimestamp'
        */
-      executedAmount: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ExecutionId'
-       */
-      executionId: $PropertyDef<'string', 'nullable', 'single'>;
+      executedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,9 +213,9 @@ export interface MatchExecution extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExecutionTimestamp'
+       *   display name: 'FxRateApplied'
        */
-      executionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      fxRateApplied: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -219,21 +225,21 @@ export interface MatchExecution extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MatchedIntentId'
+       *   display name: 'MatchedAmount'
        */
-      matchedIntentId: $PropertyDef<'string', 'nullable', 'single'>;
+      matchedAmount: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PoolId'
+       *   display name: 'OntologyVerificationState'
        */
-      poolId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SettlementFinalized'
+       *   display name: 'RepositoryAnchorId'
        */
-      settlementFinalized: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

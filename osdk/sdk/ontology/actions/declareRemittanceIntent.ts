@@ -11,23 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace declareRemittanceIntent {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    amount: {
-      displayName: 'Amount';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'double';
-    };
-    constitutionalCompliant: {
-      displayName: 'ConstitutionalCompliant';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    declaredAmount: {
+      displayName: 'DeclaredAmount';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -53,26 +53,32 @@ export namespace declareRemittanceIntent {
       nullable: false;
       type: 'string';
     };
-    intentId: {
-      displayName: 'IntentId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     intentTimestamp: {
       displayName: 'IntentTimestamp';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    recipientAdherentId: {
-      displayName: 'RecipientAdherentId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    senderMemberId: {
+      displayName: 'SenderMemberId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    senderAdherentId: {
-      displayName: 'SenderAdherentId';
+    targetCurrency: {
+      displayName: 'TargetCurrency';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -92,14 +98,14 @@ export namespace declareRemittanceIntent {
   };
 
   /**
-   * Declares a remittance intent by an adherent, validating against Charter §1.5 and §2(b) constraints.
+   * Allows an adherent member to declare a remittance intent for pool matching.
    */
   export interface Params {
-    readonly amount?: ActionParam.PrimitiveType<'double'> | null;
-
-    readonly constitutionalCompliant?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly declaredAmount: ActionParam.PrimitiveType<'double'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -109,13 +115,15 @@ export namespace declareRemittanceIntent {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly intentId: ActionParam.PrimitiveType<'string'>;
-
     readonly intentTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly recipientAdherentId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly senderAdherentId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly senderMemberId: ActionParam.PrimitiveType<'string'>;
+
+    readonly targetCurrency: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +133,7 @@ export namespace declareRemittanceIntent {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Declares a remittance intent by an adherent, validating against Charter §1.5 and §2(b) constraints.
+     * Allows an adherent member to declare a remittance intent for pool matching.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: declareRemittanceIntent.Params,
@@ -140,30 +148,31 @@ export namespace declareRemittanceIntent {
 }
 
 /**
- * Declares a remittance intent by an adherent, validating against Charter §1.5 and §2(b) constraints.
+ * Allows an adherent member to declare a remittance intent for pool matching.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} [amount]
- * @param {ActionParam.PrimitiveType<"boolean">} [constitutionalCompliant]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"double">} declaredAmount
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} intentId
  * @param {ActionParam.PrimitiveType<"timestamp">} [intentTimestamp]
- * @param {ActionParam.PrimitiveType<"string">} recipientAdherentId
- * @param {ActionParam.PrimitiveType<"string">} senderAdherentId
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} senderMemberId
+ * @param {ActionParam.PrimitiveType<"string">} targetCurrency
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface declareRemittanceIntent extends ActionDefinition<declareRemittanceIntent.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'declareRemittanceIntent';
-    description: 'Declares a remittance intent by an adherent, validating against Charter §1.5 and §2(b) constraints.';
+    description: 'Allows an adherent member to declare a remittance intent for pool matching.';
     displayName: 'Declare Remittance Intent';
     modifiedEntities: {
       RemittanceIntent: {

@@ -2,8 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { RemittanceIntent } from './RemittanceIntent.js';
-import type { AttestationRecord } from './AttestationRecord.js';
-import type { JurisdictionAttestation } from './JurisdictionAttestation.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,38 +19,34 @@ import type {
 
 export namespace AdherentMember {
   export type PropertyKeys =
-    | 'activeStatus'
-    | 'adherentId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'jurisdictionCode'
-    | 'membershipTier'
+    | 'memberAlias'
+    | 'membershipActive'
+    | 'ontologyVerificationState'
     | 'registrationTimestamp'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly attestationRecords: $SingleLinkAccessor<AttestationRecord>;
-    readonly jurisdictionAttestations: $SingleLinkAccessor<JurisdictionAttestation>;
-    readonly remittanceIntents: RemittanceIntent.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly declaredIntents: RemittanceIntent.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActiveStatus'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly activeStatus: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'AdherentId'
-     */
-    readonly adherentId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -90,15 +86,33 @@ export namespace AdherentMember {
     /**
      *   property status: active
      *
-     *   display name: 'MembershipTier'
+     *   display name: 'MemberAlias'
      */
-    readonly membershipTier: $PropType['integer'] | undefined;
+    readonly memberAlias: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'MembershipActive'
+     */
+    readonly membershipActive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'RegistrationTimestamp'
      */
     readonly registrationTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -141,7 +155,7 @@ export interface AdherentMember extends $ObjectTypeDefinition {
     strictProps: AdherentMember.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AdherentMember';
-    description: 'A registered adherent of the religious-corp who participates in the mutual-aid remittance network under Charter §1.5 constraints.';
+    description: 'A registered member of the religious-corp adherent network eligible for remittance participation.';
     displayName: 'Adherent Member';
     icon: {
       type: 'blueprint';
@@ -150,15 +164,15 @@ export interface AdherentMember extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      attestationRecords: $ObjectMetadata.Link<AttestationRecord, false>;
-      jurisdictionAttestations: $ObjectMetadata.Link<JurisdictionAttestation, false>;
-      remittanceIntents: $ObjectMetadata.Link<RemittanceIntent, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      declaredIntents: $ObjectMetadata.Link<RemittanceIntent, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -167,15 +181,9 @@ export interface AdherentMember extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ActiveStatus'
+       *   display name: 'CanonicalTargetId'
        */
-      activeStatus: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'AdherentId'
-       */
-      adherentId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,15 +223,33 @@ export interface AdherentMember extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MembershipTier'
+       *   display name: 'MemberAlias'
        */
-      membershipTier: $PropertyDef<'integer', 'nullable', 'single'>;
+      memberAlias: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'MembershipActive'
+       */
+      membershipActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'RegistrationTimestamp'
        */
       registrationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

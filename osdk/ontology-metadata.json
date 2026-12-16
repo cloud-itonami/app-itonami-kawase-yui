@@ -2,7 +2,7 @@
   "actionTypes": {
     "approve-jurisdiction-attestation": {
       "apiName": "approve-jurisdiction-attestation",
-      "description": "Approves a jurisdiction attestation at the required Council approval level.",
+      "description": "Approves a jurisdiction attestation confirming multi-jurisdictional compliance.",
       "displayName": "Approve Jurisdiction Attestation",
       "operations": [
         {
@@ -11,30 +11,30 @@
         }
       ],
       "parameters": {
-        "attestationTimestamp": {
+        "attestedTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "AttestationTimestamp",
+          "displayName": "AttestedTimestamp",
           "required": false,
           "typeClasses": []
         },
-        "complianceStatus": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "complianceCleared": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "ComplianceStatus",
-          "required": true,
-          "typeClasses": []
-        },
-        "councilApprovalLevel": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "CouncilApprovalLevel",
+          "displayName": "ComplianceCleared",
           "required": true,
           "typeClasses": []
         },
@@ -127,22 +127,40 @@
             }
           }
         },
-        "jurisdictionCode": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "JurisdictionCode",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourceJurisdiction": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceJurisdiction",
           "required": true,
           "typeClasses": []
         },
-        "multiJurisdictionEnabled": {
+        "targetJurisdiction": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "MultiJurisdictionEnabled",
-          "required": false,
+          "displayName": "TargetJurisdiction",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -169,7 +187,7 @@
     },
     "declare-remittance-intent": {
       "apiName": "declare-remittance-intent",
-      "description": "Declares a remittance intent by an adherent, validating against Charter §1.5 and §2(b) constraints.",
+      "description": "Allows an adherent member to declare a remittance intent for pool matching.",
       "displayName": "Declare Remittance Intent",
       "operations": [
         {
@@ -178,21 +196,12 @@
         }
       ],
       "parameters": {
-        "amount": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "Amount",
-          "required": false,
-          "typeClasses": []
-        },
-        "constitutionalCompliant": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "ConstitutionalCompliant",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -202,6 +211,15 @@
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "declaredAmount": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "DeclaredAmount",
           "required": true,
           "typeClasses": []
         },
@@ -285,15 +303,6 @@
             }
           }
         },
-        "intentId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "IntentId",
-          "required": true,
-          "typeClasses": []
-        },
         "intentTimestamp": {
           "dataType": {
             "type": "timestamp"
@@ -303,21 +312,39 @@
           "required": false,
           "typeClasses": []
         },
-        "recipientAdherentId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RecipientAdherentId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "senderMemberId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SenderMemberId",
           "required": true,
           "typeClasses": []
         },
-        "senderAdherentId": {
+        "targetCurrency": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SenderAdherentId",
+          "displayName": "TargetCurrency",
           "required": true,
           "typeClasses": []
         },
@@ -345,7 +372,7 @@
     },
     "execute-pool-match": {
       "apiName": "execute-pool-match",
-      "description": "Executes a pool-matching settlement between adherents using canonical Base L2 stablecoins.",
+      "description": "Executes a match between remittance intents against available pool liquidity.",
       "displayName": "Execute Pool Match",
       "operations": [
         {
@@ -354,6 +381,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -381,21 +417,12 @@
           "required": true,
           "typeClasses": []
         },
-        "executedAmount": {
+        "executedTimestamp": {
           "dataType": {
-            "type": "double"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "ExecutedAmount",
-          "required": false,
-          "typeClasses": []
-        },
-        "executionId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionId",
+          "displayName": "ExecutedTimestamp",
           "required": true,
           "typeClasses": []
         },
@@ -426,13 +453,13 @@
             }
           }
         },
-        "executionTimestamp": {
+        "fxRateApplied": {
           "dataType": {
-            "type": "timestamp"
+            "type": "double"
           },
           "description": "",
-          "displayName": "ExecutionTimestamp",
-          "required": false,
+          "displayName": "FxRateApplied",
+          "required": true,
           "typeClasses": []
         },
         "governanceStatus": {
@@ -470,30 +497,30 @@
             }
           }
         },
-        "matchedIntentId": {
+        "matchedAmount": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "MatchedAmount",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MatchedIntentId",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "poolId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PoolId",
-          "required": true,
-          "typeClasses": []
-        },
-        "settlementFinalized": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "SettlementFinalized",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -519,42 +546,33 @@
       "rid": "ri.action.execute-pool-match",
       "status": "ACTIVE"
     },
-    "issue-attestation-record": {
-      "apiName": "issue-attestation-record",
-      "description": "Issues a new attestation record (deposit, FX rate, jurisdiction, rebalance, or silen review).",
-      "displayName": "Issue Attestation Record",
+    "generate-pool-state-report": {
+      "apiName": "generate-pool-state-report",
+      "description": "Generates a new pool state snapshot reflecting current liquidity and rebalance status.",
+      "displayName": "Generate Pool State Report",
       "operations": [
         {
-          "objectTypeApiName": "AttestationRecord",
+          "objectTypeApiName": "PoolStateReport",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "attestationId": {
+        "availableLiquidity": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "AvailableLiquidity",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AttestationId",
-          "required": true,
-          "typeClasses": []
-        },
-        "attestationTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "AttestationTimestamp",
+          "displayName": "CanonicalTargetId",
           "required": false,
-          "typeClasses": []
-        },
-        "attestationType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "AttestationType",
-          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -646,12 +664,224 @@
             }
           }
         },
-        "subjectEntityId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SubjectEntityId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "poolCurrency": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PoolCurrency",
+          "required": true,
+          "typeClasses": []
+        },
+        "rebalanceRequired": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "RebalanceRequired",
+          "required": false,
+          "typeClasses": []
+        },
+        "reportTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ReportTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.generate-pool-state-report",
+      "status": "ACTIVE"
+    },
+    "issue-attestation-record": {
+      "apiName": "issue-attestation-record",
+      "description": "Issues a cryptographically bound attestation for a remittance or compliance event.",
+      "displayName": "Issue Attestation Record",
+      "operations": [
+        {
+          "objectTypeApiName": "AttestationRecord",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "attestationType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AttestationType",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "issuedTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "IssuedTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "statusLabel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "StatusLabel",
           "required": true,
           "typeClasses": []
         },
@@ -672,15 +902,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "verifiedStatus": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "VerifiedStatus",
-          "required": false,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.issue-attestation-record",
@@ -688,7 +909,7 @@
     },
     "register-adherent-member": {
       "apiName": "register-adherent-member",
-      "description": "Registers a new adherent into the mutual-aid remittance network under constitutional constraints.",
+      "description": "Registers a new adherent member into the remittance substrate with jurisdiction binding.",
       "displayName": "Register Adherent Member",
       "operations": [
         {
@@ -697,22 +918,13 @@
         }
       ],
       "parameters": {
-        "activeStatus": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "ActiveStatus",
-          "required": false,
-          "typeClasses": []
-        },
-        "adherentId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AdherentId",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -813,13 +1025,31 @@
           "required": true,
           "typeClasses": []
         },
-        "membershipTier": {
+        "memberAlias": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "MembershipTier",
+          "displayName": "MemberAlias",
           "required": true,
+          "typeClasses": []
+        },
+        "membershipActive": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "MembershipActive",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "registrationTimestamp": {
@@ -828,6 +1058,15 @@
           },
           "description": "",
           "displayName": "RegistrationTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -856,117 +1095,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-kawase-yui under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "AdherentMember": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -975,29 +1206,29 @@
       },
       "linkTypes": [
         {
-          "apiName": "remittanceIntents",
+          "apiName": "declaredIntents",
           "cardinality": "MANY",
-          "displayName": "remittanceIntents",
-          "linkTypeRid": "ri.AdherentMember.adherent-remittance-intents.RemittanceIntent",
+          "displayName": "declaredIntents",
+          "linkTypeRid": "ri.AdherentMember.member-declared-intent.RemittanceIntent",
           "objectTypeApiName": "RemittanceIntent",
           "status": "ACTIVE"
         },
         {
-          "apiName": "attestationRecords",
+          "apiName": "repositoryAnchor",
           "cardinality": "ONE",
-          "displayName": "attestationRecords",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.AttestationRecord.attestation-records-subject-entities.AdherentMember",
-          "objectTypeApiName": "AttestationRecord",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kawase-yui-remittance-to-repository-anchor.AdherentMember",
+          "objectTypeApiName": "gov.RepositoryAnchor",
           "status": "ACTIVE"
         },
         {
-          "apiName": "jurisdictionAttestations",
+          "apiName": "canonicalDomain",
           "cardinality": "ONE",
-          "displayName": "jurisdictionAttestations",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.JurisdictionAttestation.jurisdiction-attestations-adherents.AdherentMember",
-          "objectTypeApiName": "JurisdictionAttestation",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kawase-yui-remittance-to-canonical-parent.AdherentMember",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1005,7 +1236,7 @@
         "aliases": [],
         "apiName": "AdherentMember",
         "datasources": [],
-        "description": "A registered adherent of the religious-corp who participates in the mutual-aid remittance network under Charter §1.5 constraints.",
+        "description": "A registered member of the religious-corp adherent network eligible for remittance participation.",
         "displayName": "Adherent Member",
         "icon": {
           "color": "#2D72D2",
@@ -1015,24 +1246,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "activeStatus": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "ActiveStatus",
-            "rid": "ri.AdherentMember.activeStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "adherentId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AdherentId",
-            "rid": "ri.AdherentMember.adherentId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AdherentMember.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1111,12 +1330,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "membershipTier": {
+          "memberAlias": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "MembershipTier",
-            "rid": "ri.AdherentMember.membershipTier",
+            "displayName": "MemberAlias",
+            "rid": "ri.AdherentMember.memberAlias",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "membershipActive": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "MembershipActive",
+            "rid": "ri.AdherentMember.membershipActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AdherentMember.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1129,6 +1372,18 @@
             },
             "displayName": "RegistrationTimestamp",
             "rid": "ri.AdherentMember.registrationTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AdherentMember.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1169,7 +1424,7 @@
     "AttestationRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1178,11 +1433,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "subjectAdherents",
-          "cardinality": "MANY",
-          "displayName": "subjectAdherents",
-          "linkTypeRid": "ri.AttestationRecord.attestation-records-subject-entities.AdherentMember",
-          "objectTypeApiName": "AdherentMember",
+          "apiName": "attestedExecution",
+          "cardinality": "ONE",
+          "displayName": "attestedExecution",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.MatchExecution.execution-attested-by.AttestationRecord",
+          "objectTypeApiName": "MatchExecution",
           "status": "ACTIVE"
         }
       ],
@@ -1190,7 +1446,7 @@
         "aliases": [],
         "apiName": "AttestationRecord",
         "datasources": [],
-        "description": "A cryptographically attested record (deposit, FX rate, jurisdiction, rebalance, or silen review) within the lexicon system.",
+        "description": "A cryptographically bound attestation artifact governing a specific remittance or compliance event.",
         "displayName": "Attestation Record",
         "icon": {
           "color": "#2D72D2",
@@ -1200,36 +1456,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "attestationId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "AttestationId",
-            "rid": "ri.AttestationRecord.attestationId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "attestationTimestamp": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "AttestationTimestamp",
-            "rid": "ri.AttestationRecord.attestationTimestamp",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "attestationType": {
             "dataType": {
               "type": "string"
             },
             "displayName": "AttestationType",
             "rid": "ri.AttestationRecord.attestationType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AttestationRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1296,12 +1540,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "subjectEntityId": {
+          "issuedTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "IssuedTimestamp",
+            "rid": "ri.AttestationRecord.issuedTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SubjectEntityId",
-            "rid": "ri.AttestationRecord.subjectEntityId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AttestationRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AttestationRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "statusLabel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "StatusLabel",
+            "rid": "ri.AttestationRecord.statusLabel",
             "status": {
               "type": "active"
             },
@@ -1331,18 +1611,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "verifiedStatus": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "VerifiedStatus",
-            "rid": "ri.AttestationRecord.verifiedStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.AttestationRecord",
@@ -1354,7 +1622,7 @@
     "JurisdictionAttestation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1363,11 +1631,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "coveredAdherents",
+          "apiName": "governedExecutions",
           "cardinality": "MANY",
-          "displayName": "coveredAdherents",
-          "linkTypeRid": "ri.JurisdictionAttestation.jurisdiction-attestations-adherents.AdherentMember",
-          "objectTypeApiName": "AdherentMember",
+          "displayName": "governedExecutions",
+          "linkTypeRid": "ri.JurisdictionAttestation.jurisdiction-governs-execution.MatchExecution",
+          "objectTypeApiName": "MatchExecution",
           "status": "ACTIVE"
         }
       ],
@@ -1375,7 +1643,7 @@
         "aliases": [],
         "apiName": "JurisdictionAttestation",
         "datasources": [],
-        "description": "An attestation confirming a jurisdiction's compliance with constitutional constraints for remittance participation.",
+        "description": "A compliance attestation verifying that a remittance path satisfies multi-jurisdictional requirements.",
         "displayName": "Jurisdiction Attestation",
         "icon": {
           "color": "#2D72D2",
@@ -1385,36 +1653,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "attestationTimestamp": {
+          "attestedTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "AttestationTimestamp",
-            "rid": "ri.JurisdictionAttestation.attestationTimestamp",
+            "displayName": "AttestedTimestamp",
+            "rid": "ri.JurisdictionAttestation.attestedTimestamp",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "complianceStatus": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.JurisdictionAttestation.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "complianceCleared": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "ComplianceStatus",
-            "rid": "ri.JurisdictionAttestation.complianceStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "councilApprovalLevel": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "CouncilApprovalLevel",
-            "rid": "ri.JurisdictionAttestation.councilApprovalLevel",
+            "displayName": "ComplianceCleared",
+            "rid": "ri.JurisdictionAttestation.complianceCleared",
             "status": {
               "type": "active"
             },
@@ -1481,24 +1749,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "jurisdictionCode": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "JurisdictionCode",
-            "rid": "ri.JurisdictionAttestation.jurisdictionCode",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.JurisdictionAttestation.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "multiJurisdictionEnabled": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "MultiJurisdictionEnabled",
-            "rid": "ri.JurisdictionAttestation.multiJurisdictionEnabled",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.JurisdictionAttestation.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceJurisdiction": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceJurisdiction",
+            "rid": "ri.JurisdictionAttestation.sourceJurisdiction",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetJurisdiction": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetJurisdiction",
+            "rid": "ri.JurisdictionAttestation.targetJurisdiction",
             "status": {
               "type": "active"
             },
@@ -1539,7 +1831,7 @@
     "MatchExecution": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1548,19 +1840,37 @@
       },
       "linkTypes": [
         {
-          "apiName": "remittanceIntent",
+          "apiName": "matchedIntent",
           "cardinality": "ONE",
-          "displayName": "remittanceIntent",
+          "displayName": "matchedIntent",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.RemittanceIntent.remittance-intent-match-executions.MatchExecution",
+          "linkTypeRid": "ri.RemittanceIntent.intent-matched-execution.MatchExecution",
           "objectTypeApiName": "RemittanceIntent",
           "status": "ACTIVE"
         },
         {
-          "apiName": "poolStates",
+          "apiName": "attestations",
           "cardinality": "MANY",
-          "displayName": "poolStates",
-          "linkTypeRid": "ri.MatchExecution.match-execution-pool-states.PoolStateReport",
+          "displayName": "attestations",
+          "linkTypeRid": "ri.MatchExecution.execution-attested-by.AttestationRecord",
+          "objectTypeApiName": "AttestationRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "governingAttestation",
+          "cardinality": "ONE",
+          "displayName": "governingAttestation",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.JurisdictionAttestation.jurisdiction-governs-execution.MatchExecution",
+          "objectTypeApiName": "JurisdictionAttestation",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "informingReport",
+          "cardinality": "ONE",
+          "displayName": "informingReport",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.PoolStateReport.pool-state-informs-execution.MatchExecution",
           "objectTypeApiName": "PoolStateReport",
           "status": "ACTIVE"
         }
@@ -1569,7 +1879,7 @@
         "aliases": [],
         "apiName": "MatchExecution",
         "datasources": [],
-        "description": "A recorded execution of a pool-matching settlement between adherents using canonical Base L2 stablecoins.",
+        "description": "The execution record of a pool match between remittance intents under constitutional constraints.",
         "displayName": "Match Execution",
         "icon": {
           "color": "#2D72D2",
@@ -1579,6 +1889,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MatchExecution.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1615,24 +1937,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "executedAmount": {
+          "executedTimestamp": {
             "dataType": {
-              "type": "double"
+              "type": "timestamp"
             },
-            "displayName": "ExecutedAmount",
-            "rid": "ri.MatchExecution.executedAmount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executionId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExecutionId",
-            "rid": "ri.MatchExecution.executionId",
+            "displayName": "ExecutedTimestamp",
+            "rid": "ri.MatchExecution.executedTimestamp",
             "status": {
               "type": "active"
             },
@@ -1651,12 +1961,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "executionTimestamp": {
+          "fxRateApplied": {
             "dataType": {
-              "type": "timestamp"
+              "type": "double"
             },
-            "displayName": "ExecutionTimestamp",
-            "rid": "ri.MatchExecution.executionTimestamp",
+            "displayName": "FxRateApplied",
+            "rid": "ri.MatchExecution.fxRateApplied",
             "status": {
               "type": "active"
             },
@@ -1675,36 +1985,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "matchedIntentId": {
+          "matchedAmount": {
             "dataType": {
-              "type": "string"
+              "type": "double"
             },
-            "displayName": "MatchedIntentId",
-            "rid": "ri.MatchExecution.matchedIntentId",
+            "displayName": "MatchedAmount",
+            "rid": "ri.MatchExecution.matchedAmount",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "poolId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PoolId",
-            "rid": "ri.MatchExecution.poolId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MatchExecution.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "settlementFinalized": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "SettlementFinalized",
-            "rid": "ri.MatchExecution.settlementFinalized",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MatchExecution.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1745,7 +2055,7 @@
     "PoolStateReport": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1754,11 +2064,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "matchExecution",
-          "cardinality": "ONE",
-          "displayName": "matchExecution",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.MatchExecution.match-execution-pool-states.PoolStateReport",
+          "apiName": "informedExecutions",
+          "cardinality": "MANY",
+          "displayName": "informedExecutions",
+          "linkTypeRid": "ri.PoolStateReport.pool-state-informs-execution.MatchExecution",
           "objectTypeApiName": "MatchExecution",
           "status": "ACTIVE"
         }
@@ -1767,7 +2076,7 @@
         "aliases": [],
         "apiName": "PoolStateReport",
         "datasources": [],
-        "description": "Snapshot of a pre-funded local-currency pool's liquidity state, including balances, reserves, and settlement capacity.",
+        "description": "A snapshot of the pre-funded local-currency pool state including balances and liquidity metrics.",
         "displayName": "Pool State Report",
         "icon": {
           "color": "#2D72D2",
@@ -1783,6 +2092,18 @@
             },
             "displayName": "AvailableLiquidity",
             "rid": "ri.PoolStateReport.availableLiquidity",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PoolStateReport.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1849,12 +2170,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "poolId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PoolId",
-            "rid": "ri.PoolStateReport.poolId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PoolStateReport.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "poolCurrency": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PoolCurrency",
+            "rid": "ri.PoolStateReport.poolCurrency",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "rebalanceRequired": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "RebalanceRequired",
+            "rid": "ri.PoolStateReport.rebalanceRequired",
             "status": {
               "type": "active"
             },
@@ -1873,36 +2218,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reserveBalance": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "ReserveBalance",
-            "rid": "ri.PoolStateReport.reserveBalance",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "settlementEnabled": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "SettlementEnabled",
-            "rid": "ri.PoolStateReport.settlementEnabled",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "stablecoinPair": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "StablecoinPair",
-            "rid": "ri.PoolStateReport.stablecoinPair",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PoolStateReport.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1943,7 +2264,7 @@
     "RemittanceIntent": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1952,11 +2273,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "adherentMember",
+          "apiName": "declaringMember",
           "cardinality": "ONE",
-          "displayName": "adherentMember",
+          "displayName": "declaringMember",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.AdherentMember.adherent-remittance-intents.RemittanceIntent",
+          "linkTypeRid": "ri.AdherentMember.member-declared-intent.RemittanceIntent",
           "objectTypeApiName": "AdherentMember",
           "status": "ACTIVE"
         },
@@ -1964,7 +2285,7 @@
           "apiName": "matchExecutions",
           "cardinality": "MANY",
           "displayName": "matchExecutions",
-          "linkTypeRid": "ri.RemittanceIntent.remittance-intent-match-executions.MatchExecution",
+          "linkTypeRid": "ri.RemittanceIntent.intent-matched-execution.MatchExecution",
           "objectTypeApiName": "MatchExecution",
           "status": "ACTIVE"
         }
@@ -1973,7 +2294,7 @@
         "aliases": [],
         "apiName": "RemittanceIntent",
         "datasources": [],
-        "description": "A declared intent by an adherent to send or receive funds through the mutual-aid remittance substrate.",
+        "description": "A declared intent by an adherent member to initiate a multi-stable remittance within the pool.",
         "displayName": "Remittance Intent",
         "icon": {
           "color": "#2D72D2",
@@ -1983,24 +2304,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "amount": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "Amount",
-            "rid": "ri.RemittanceIntent.amount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "constitutionalCompliant": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "ConstitutionalCompliant",
-            "rid": "ri.RemittanceIntent.constitutionalCompliant",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RemittanceIntent.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2013,6 +2322,18 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.RemittanceIntent.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "declaredAmount": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "DeclaredAmount",
+            "rid": "ri.RemittanceIntent.declaredAmount",
             "status": {
               "type": "active"
             },
@@ -2067,18 +2388,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "intentId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "IntentId",
-            "rid": "ri.RemittanceIntent.intentId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "intentTimestamp": {
             "dataType": {
               "type": "timestamp"
@@ -2091,24 +2400,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "recipientAdherentId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RecipientAdherentId",
-            "rid": "ri.RemittanceIntent.recipientAdherentId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RemittanceIntent.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "senderAdherentId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SenderAdherentId",
-            "rid": "ri.RemittanceIntent.senderAdherentId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RemittanceIntent.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "senderMemberId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SenderMemberId",
+            "rid": "ri.RemittanceIntent.senderMemberId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetCurrency": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetCurrency",
+            "rid": "ri.RemittanceIntent.targetCurrency",
             "status": {
               "type": "active"
             },
@@ -2145,54 +2478,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kawaseYuiRemittanceGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "kawaseYuiRemittanceGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kawase-yui-remittance-to-repository-anchor.AdherentMember",
+          "objectTypeApiName": "AdherentMember",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kawaseYuiRemittanceDomainItems",
+          "cardinality": "MANY",
+          "displayName": "kawaseYuiRemittanceDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kawase-yui-remittance-to-canonical-parent.AdherentMember",
+          "objectTypeApiName": "AdherentMember",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiKawaseYui",
-    "description": "Constitutional-bounded multi-stable adherent remittance substrate with pre-funded local-currency pool topology, attestations, and jurisdictional compliance for religious-corp mutual-aid settlement.",
+    "description": "Constitutional-bounded adherent-to-adherent multi-stable remittance substrate with attestation-gated pool matching and jurisdictional compliance.",
     "displayName": "Kawase Yui Remittance Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-kawase-yui-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AdherentMember } from './AdherentMember.js';
+import type { MatchExecution } from './MatchExecution.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,42 +17,37 @@ import type {
 
 export namespace AttestationRecord {
   export type PropertyKeys =
-    | 'attestationId'
-    | 'attestationTimestamp'
     | 'attestationType'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'subjectEntityId'
+    | 'issuedTimestamp'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'statusLabel'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'verifiedStatus';
+    | 'validationDigest';
 
   export interface Links {
-    readonly subjectAdherents: AdherentMember.ObjectSet;
+    readonly attestedExecution: $SingleLinkAccessor<MatchExecution>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AttestationId'
-     */
-    readonly attestationId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'AttestationTimestamp'
-     */
-    readonly attestationTimestamp: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'AttestationType'
      */
     readonly attestationType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,9 +81,27 @@ export namespace AttestationRecord {
     /**
      *   property status: active
      *
-     *   display name: 'SubjectEntityId'
+     *   display name: 'IssuedTimestamp'
      */
-    readonly subjectEntityId: $PropType['string'] | undefined;
+    readonly issuedTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StatusLabel'
+     */
+    readonly statusLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -101,12 +114,6 @@ export namespace AttestationRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VerifiedStatus'
-     */
-    readonly verifiedStatus: $PropType['boolean'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,7 +144,7 @@ export interface AttestationRecord extends $ObjectTypeDefinition {
     strictProps: AttestationRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AttestationRecord';
-    description: 'A cryptographically attested record (deposit, FX rate, jurisdiction, rebalance, or silen review) within the lexicon system.';
+    description: 'A cryptographically bound attestation artifact governing a specific remittance or compliance event.';
     displayName: 'Attestation Record';
     icon: {
       type: 'blueprint';
@@ -146,13 +153,13 @@ export interface AttestationRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      subjectAdherents: $ObjectMetadata.Link<AdherentMember, true>;
+      attestedExecution: $ObjectMetadata.Link<MatchExecution, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,21 +168,15 @@ export interface AttestationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AttestationId'
-       */
-      attestationId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'AttestationTimestamp'
-       */
-      attestationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'AttestationType'
        */
       attestationType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,9 +210,27 @@ export interface AttestationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SubjectEntityId'
+       *   display name: 'IssuedTimestamp'
        */
-      subjectEntityId: $PropertyDef<'string', 'nullable', 'single'>;
+      issuedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StatusLabel'
+       */
+      statusLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -224,12 +243,6 @@ export interface AttestationRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VerifiedStatus'
-       */
-      verifiedStatus: $PropertyDef<'boolean', 'nullable', 'single'>;
     };
     rid: 'ri.AttestationRecord';
     status: 'ACTIVE';

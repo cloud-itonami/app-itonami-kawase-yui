@@ -18,22 +18,23 @@ import type {
 
 export namespace RemittanceIntent {
   export type PropertyKeys =
-    | 'amount'
-    | 'constitutionalCompliant'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'declaredAmount'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'intentId'
     | 'intentTimestamp'
-    | 'recipientAdherentId'
-    | 'senderAdherentId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'senderMemberId'
+    | 'targetCurrency'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly adherentMember: $SingleLinkAccessor<AdherentMember>;
+    readonly declaringMember: $SingleLinkAccessor<AdherentMember>;
     readonly matchExecutions: MatchExecution.ObjectSet;
   }
 
@@ -41,21 +42,21 @@ export namespace RemittanceIntent {
     /**
      *   property status: active
      *
-     *   display name: 'Amount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly amount: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ConstitutionalCompliant'
-     */
-    readonly constitutionalCompliant: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DeclaredAmount'
+     */
+    readonly declaredAmount: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -83,27 +84,33 @@ export namespace RemittanceIntent {
     /**
      *   property status: active
      *
-     *   display name: 'IntentId'
-     */
-    readonly intentId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'IntentTimestamp'
      */
     readonly intentTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecipientAdherentId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly recipientAdherentId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SenderAdherentId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly senderAdherentId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SenderMemberId'
+     */
+    readonly senderMemberId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetCurrency'
+     */
+    readonly targetCurrency: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +153,7 @@ export interface RemittanceIntent extends $ObjectTypeDefinition {
     strictProps: RemittanceIntent.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RemittanceIntent';
-    description: 'A declared intent by an adherent to send or receive funds through the mutual-aid remittance substrate.';
+    description: 'A declared intent by an adherent member to initiate a multi-stable remittance within the pool.';
     displayName: 'Remittance Intent';
     icon: {
       type: 'blueprint';
@@ -155,13 +162,13 @@ export interface RemittanceIntent extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      adherentMember: $ObjectMetadata.Link<AdherentMember, false>;
+      declaringMember: $ObjectMetadata.Link<AdherentMember, false>;
       matchExecutions: $ObjectMetadata.Link<MatchExecution, true>;
     };
     pluralDisplayName: '';
@@ -171,21 +178,21 @@ export interface RemittanceIntent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Amount'
+       *   display name: 'CanonicalTargetId'
        */
-      amount: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ConstitutionalCompliant'
-       */
-      constitutionalCompliant: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DeclaredAmount'
+       */
+      declaredAmount: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,27 +220,33 @@ export interface RemittanceIntent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IntentId'
-       */
-      intentId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'IntentTimestamp'
        */
       intentTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecipientAdherentId'
+       *   display name: 'OntologyVerificationState'
        */
-      recipientAdherentId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SenderAdherentId'
+       *   display name: 'RepositoryAnchorId'
        */
-      senderAdherentId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SenderMemberId'
+       */
+      senderMemberId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetCurrency'
+       */
+      targetCurrency: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

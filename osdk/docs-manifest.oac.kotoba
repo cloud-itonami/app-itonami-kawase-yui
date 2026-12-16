@@ -1,0 +1,42 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-kawase-yui
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.kawaseyuiremittance.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-kawase-yui")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 5)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 14919)
+    (:md/sha256 "6e026bf64dbe066ee01b5cf75c9bb81eceba72e28bbb722ba6f72d3006a728ac"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 10352)
+    (:md/sha256 "02275045c22def370dcc4a347e47d3f312267a312350543a250b04535bdf5d77"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/adr/2608011200-constitutional-bounded-amm.md")
+    (:md/role :adr)
+    (:md/bytes 4400)
+    (:md/sha256 "ec0a7c29a7ce2aeef9e58168ae8b3360d432609ebe06cb8fc3b6684883850f46"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "kotoba_kawase/README.md")
+    (:md/role :readme)
+    (:md/bytes 3415)
+    (:md/sha256 "377fef206ff5159269b781935ba11d18ade5c01d6911d8b9568577a7710e591a"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "lex/README.md")
+    (:md/role :readme)
+    (:md/bytes 5406)
+    (:md/sha256 "823abd268eab5de5053ca6bf75ea8608a33a9c09de13c02a1e1a4cf825c2f27c"))
+
+)
